@@ -2,11 +2,26 @@
 
 import { useId, useState, type FormEvent } from "react";
 
-const label = "block font-wide text-[11px] font-medium uppercase tracking-wide text-black";
-const field =
-  "mt-2 w-full border-0 border-b border-black/30 bg-transparent px-0 py-2 text-sm text-black outline-none transition-colors placeholder:text-black/40 focus:border-rush-blue";
+const SOCIALS = [
+  { label: "Instagram", href: "https://www.instagram.com/powerrushofficial/" },
+  { label: "Facebook", href: "https://www.facebook.com/powerrushofficials/" },
+  { label: "YouTube", href: "https://www.youtube.com/@powerrushofficial" },
+  { label: "Pinterest", href: "https://www.pinterest.com/powerrush_social/" },
+];
 
-/** Two-column contact form. The middle grid column is left empty for the logo behind it. */
+const TOPICS = [
+  "General question",
+  "Flavours and ingredients",
+  "Orders",
+  "Stocking Power Rush",
+  "Feedback",
+];
+
+const label = "block font-wide text-[11px] font-bold uppercase tracking-wide text-black";
+const field =
+  "mt-2 w-full rounded-lg border border-black/10 bg-[#f5f5fb] px-3 py-2.5 text-sm text-black outline-none transition-colors placeholder:text-black/40 focus:border-rush-blue focus:bg-white focus:ring-2 focus:ring-rush-blue/15";
+
+/** Intro + social links on the left, form card on the right. */
 export default function ContactForm() {
   const id = useId();
   const [status, setStatus] = useState<"idle" | "sent">("idle");
@@ -21,13 +36,42 @@ export default function ContactForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      aria-label="Contact form"
-      className="grid gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(140px,0.55fr)_minmax(0,1.1fr)]"
-    >
-      {/* Left column */}
-      <div className="space-y-8">
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+      {/* Left: intro + socials */}
+      <div>
+        <h2 className="font-wide text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold uppercase leading-tight text-black">
+          Write to us
+        </h2>
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-black/75 sm:text-base">
+          Use the form for questions about flavours, ingredients, orders, stores that want to
+          stock Power Rush, or feedback on the drink. Please do not send medical details through
+          the form. If you have a health question, speak to your doctor.
+        </p>
+        <p className="mt-4 text-sm text-black/75 sm:text-base">
+          You can also find us on social media.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-3 lg:flex-col lg:items-start">
+          {SOCIALS.map((s) => (
+            <li key={s.label}>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-full border border-black/40 px-4 py-2 font-wide text-xs font-bold uppercase tracking-wide text-black transition-colors hover:border-rush-blue hover:bg-rush-blue hover:text-white"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Right: form card */}
+      <form
+        onSubmit={handleSubmit}
+        aria-label="Contact form"
+        className="space-y-5 rounded-2xl bg-white p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-8"
+      >
         <div>
           <label htmlFor={`${id}-first`} className={label}>First name</label>
           <input id={`${id}-first`} name="firstName" required autoComplete="given-name" className={field} />
@@ -38,9 +82,40 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor={`${id}-email`} className={label}>Email</label>
-          <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className={field} />
+          <input
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@example.com"
+            className={field}
+          />
         </div>
-        <label htmlFor={`${id}-consent`} className="flex cursor-pointer items-start gap-4 pt-2 text-xs leading-snug text-black/80">
+        <div>
+          <label htmlFor={`${id}-topic`} className={label}>Topic</label>
+          <select id={`${id}-topic`} name="topic" defaultValue={TOPICS[0]} className={`${field} cursor-pointer`}>
+            {TOPICS.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor={`${id}-message`} className={label}>Message</label>
+          <textarea
+            id={`${id}-message`}
+            name="message"
+            required
+            rows={5}
+            placeholder="Type your message here"
+            className={`${field} resize-y`}
+          />
+        </div>
+
+        <label
+          htmlFor={`${id}-consent`}
+          className="flex cursor-pointer items-start gap-3 text-xs leading-snug text-black/80"
+        >
           <input
             id={`${id}-consent`}
             name="consent"
@@ -48,52 +123,20 @@ export default function ContactForm() {
             required
             className="mt-0.5 size-3.5 shrink-0 cursor-pointer accent-rush-blue"
           />
-          <span className="max-w-[12rem]">I give permission to contact me at this email address.</span>
+          <span>I give permission to contact me at this email address.</span>
         </label>
-      </div>
 
-      {/* Middle column intentionally empty (logo sits behind it) */}
-      <div aria-hidden className="hidden lg:block" />
+        <button
+          type="submit"
+          className="w-full rounded-full bg-rush-blue py-3 font-wide text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-rush-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rush-blue"
+        >
+          Send
+        </button>
 
-      {/* Right column */}
-      <div className="flex flex-col">
-        <label htmlFor={`${id}-message`} className={label}>Type your message here</label>
-        <textarea
-          id={`${id}-message`}
-          name="message"
-          required
-          rows={5}
-          className={`${field} resize-none`}
-        />
-
-        <p className="mt-8 text-xs leading-snug text-black/75">
-          For information on how to unsubscribe, please review our privacy policy.
+        <p role="status" className="text-center text-sm text-rush-blue empty:hidden">
+          {status === "sent" ? "Thanks! We'll get back to you soon." : ""}
         </p>
-
-        <div className="mt-8 flex items-center justify-between gap-4">
-          <p role="status" className="text-sm text-rush-blue">
-            {status === "sent" && "Thanks! We'll get back to you soon."}
-          </p>
-          <button
-            type="submit"
-            className="group inline-flex items-center gap-2 border border-rush-blue px-3 py-1 font-wide text-xs font-medium uppercase tracking-wide text-rush-blue transition-colors hover:bg-rush-blue hover:text-white"
-          >
-            Send
-            <svg
-              aria-hidden
-              viewBox="0 0 24 24"
-              className="size-4 transition-transform group-hover:translate-x-0.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M4 12h16M14 6l6 6-6 6" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </form>
+      </form>
+    </div>
   );
 }

@@ -16,11 +16,9 @@ export default function Faq() {
         <p className={`${wide} text-lg font-bold text-black sm:text-xl`}>FAQ</p>
         <h2
           id="faq-heading"
-          className={`${wide} mt-6 text-[clamp(2.2rem,5.5vw,4.25rem)] font-bold leading-[1.02] text-rush-sky`}
+          className={`${wide} mt-6 text-[clamp(2.2rem,5.5vw,4.25rem)] font-bold leading-[1.02] text-[#0b5ed7]`}
         >
-          Frequently
-          <br />
-          asked questions
+        QUICK ANSWERS
         </h2>
 
         <div className="mt-10 sm:mt-12">

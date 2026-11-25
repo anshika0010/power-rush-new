@@ -70,13 +70,12 @@ export default function WhoItsFor() {
       <div className="mx-auto max-w-6xl">
         <h2
           id="who-its-for-heading"
-          className={`${wide} max-w-5xl text-[clamp(2.2rem,5.5vw,4.25rem)] font-bold leading-[1.02] text-rush-sky`}
+          className={`${wide} max-w-6xl text-[clamp(1rem,3.5vw,3rem)] font-bold leading-[1.02] text-[#0b5ed7]`}
         >
           Made for people who keep going
         </h2>
-        <p className="mt-8 max-w-2xl text-base text-gray-800 leading-relaxed sm:text-lg">
-          Rush is built for Gen Z and working youth between 18 and 30. If your day is full
-          and your routine is on the move, this is for you.
+        <p className="mt-8 max-w-6xl text-base text-gray-800 leading-relaxed sm:text-lg">
+        Power Rush is for adults with busy routines. It is made for everyday moments, not for workouts, so you don't have to train to use it.
         </p>
 
         <div className="mt-14 grid gap-12 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-start lg:gap-16">

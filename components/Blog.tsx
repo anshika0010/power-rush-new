@@ -25,15 +25,13 @@ export default async function Blog() {
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <h2
             id="blog-heading"
-            className={`${wide} text-[clamp(2.2rem,5.5vw,4.25rem)] font-bold leading-[1.02] text-rush-sky`}
+            className={`${wide} text-[clamp(1.5rem,4.5vw,3.5rem)] font-bold leading-[1.02] text-[#0b5ed7]`}
           >
-            Energy tips
-            <br />
-            for your day
+            Energy tips for your day
           </h2>
           <Link
             href="/blog"
-            className="self-start rounded-full border border-rush-sky/80 px-7 py-3 text-[15px] font-medium text-rush-sky transition hover:bg-rush-sky hover:text-white sm:mb-2 sm:self-auto"
+            className="self-start rounded-full border border-rush-sky/80 px-7 py-3 text-[15px] font-medium text-[#0b5ed7] transition hover:bg-[#0b5ed7] hover:text-white sm:mb-2 sm:self-auto"
           >
             View all articles
           </Link>

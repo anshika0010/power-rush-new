@@ -60,8 +60,8 @@ const HOT_WATER: FaqItem = {
   a: "No. Cold water gives the best result.",
 };
 const LUMPY: FaqItem = {
-  q: "Why is my powder lumpy?",
-  a: "Moisture causes lumps. Keep the pouch sealed and dry, and shake well after you mix it.",
+  q: "Can I use hot water?",
+  a: "No. Cold water and normal water gives the best result.",
 };
 
 /* ---------- Caffeine and ingredients ---------- */

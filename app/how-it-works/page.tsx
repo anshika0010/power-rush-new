@@ -5,6 +5,7 @@ import LittleTips from "@/components/LittleTips";
 import Navbar from "@/components/Navbar";
 import StillHaveQuestion from "@/components/StillHaveQuestion";
 import ThreeSteps from "@/components/ThreeSteps";
+import WhatsInAServing from "@/components/WhatsInAServing";
 import howItWorksImg from "@/public/Images/how-it-works-img.webp";
 import { pageMetadata } from "@/lib/seo";
 
@@ -75,6 +76,7 @@ export default function HowItWorksPage() {
         </section>
 
         <ThreeSteps light />
+        <WhatsInAServing />
         <LittleTips />
         <StillHaveQuestion />
       </main>

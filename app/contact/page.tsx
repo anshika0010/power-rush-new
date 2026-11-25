@@ -36,8 +36,8 @@ export default function ContactPage() {
           {/* Sideways logo: top half sits above the panel, bottom half shows blurred through it */}
         
 
-          <div className="bg-white px-4 py-14 text-black sm:px-8 sm:py-16 lg:py-20">
-            <div className="mx-auto max-w-6xl">
+          <div className="bg-[#f5f5fb] px-4 py-14 text-black sm:px-8 sm:py-16 lg:py-20">
+            <div className="mx-auto max-w-5xl">
               <ContactForm />
             </div>
           </div>

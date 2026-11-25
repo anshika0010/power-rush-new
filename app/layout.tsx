@@ -10,12 +10,10 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-// Heading font (from public/fonts). Only an upright Medium is available,
 // so bold headings use the browser's synthesized bold, which matches the designs.
 const tactic = localFont({
   src: "../public/fonts/tacticsansexd-med.otf",
   variable: "--font-tactic",
- 
   display: "swap",
 });
 
@@ -61,8 +59,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <Script id="gtm-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());`}
         </Script>
       </body>
     </html>

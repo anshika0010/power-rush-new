@@ -3,7 +3,7 @@ import { Logo } from "./Navbar";
 
 const COLUMNS = [
   {
-    title: "LINKS",
+    title: "EXPLORE",
     links: [
       { label: "Flavours", href: "/flavours" },
       { label: "How it works", href: "/how-it-works" },
@@ -11,8 +11,17 @@ const COLUMNS = [
       { label: "Blog", href: "/blog" },
     ],
   },
+    {
+    title: "Flavours",
+    links: [
+      { label: "Mango Rush", href: "/flavours" },
+      { label: "Strawberry Rush", href: "/how-it-works" },
+      { label: "Lemon Rush", href: "/faq" },
+      { label: "Tangy-Orange Rush", href: "/blog" },
+    ],
+  },
   {
-    title: "Social Links",
+    title: "Company",
     links: [
       { label: "INSTAGRAM", href: "https://www.instagram.com/powerrushofficial/" },
       { label: "FACEBOOK", href: "https://www.facebook.com/powerrushofficials/" },

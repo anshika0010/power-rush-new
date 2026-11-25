@@ -40,8 +40,7 @@ export default function WhyRush() {
         </h2>
 
         <p className="mx-auto mt-12 max-w-4xl text-base leading-relaxed sm:text-lg">
-      Rush is made for people aged 18 to 30 who are busy, on the move and tired of the same three options. Coffee takes a queue. A can takes a fridge. A Rush sachet takes a pocket and a glass of water.
-        </p>
+Rush is made for busy people who are tired of the same three options. Tea needs a kettle. Coffee needs a queue. A cola can needs a fridge. A Rush stick needs a pocket and a glass of water.        </p>
 
         <ol className="mt-16 grid gap-14 sm:mt-20 md:grid-cols-3 md:gap-10">
           {REASONS.map((r, i) => (

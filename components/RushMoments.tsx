@@ -43,17 +43,16 @@ export default function RushMoments() {
       <div className="mx-auto max-w-7xl">
         <h2
           id="rush-moments-heading"
-          className={`${wide} font-bold text-[clamp(2.2rem,5.5vw,4.25rem)] leading-[1.02] text-rush-sky`}
+          className={`${wide} font-bold text-[clamp(1rem,4vw,3.25rem)] leading-[1.02] text-[#0b5ed7]`}
         >
           When your Focus drops
           
        
-          <br />
+        
           Rush it
         </h2>
         <p className="mt-8  text-base text-gray-800 leading-relaxed sm:text-lg">
-         Six everyday moments where coffee or a can is the default. This is where Rush steps in.
-
+Six everyday moments where tea, coffee can is the usual answer. You only need one a day, so pick the moment that matters most.
         </p>
 
         <ol className="mt-14 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-16 lg:grid-cols-4">

@@ -44,18 +44,16 @@ export default function Flavours() {
         className="absolute inset-0 -z-10 bg-gray-200"
       />
 
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <h2
           id="flavours-heading"
-          className={`${wide} text-[clamp(2rem,5vw,3.75rem)] leading-[1.02] text-rush-sky`}
+          className={`${wide} text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.02] text-[#0b5ed7]`}
         >
-          Pick a flavour,
-          <br />
-          tear, pour, go
+          Pick a flavour,tear, pour, go
+        
         </h2>
-        <p className="mt-6 max-w-xl text-black text-base leading-relaxed sm:text-lg">
-          Every Rush flavour comes as a single-serve powder sachet. Mix it with water and
-          drink it chilled or at room temperature.
+        <p className="mt-6 max-w-4xl text-black text-base leading-relaxed sm:text-lg">
+        Every flavour has the same 125 mg of caffeine, 3 g of creatine monohydrate and 500 mg of taurine. Only the taste changes.
         </p>
 
         {/* Card row bleeds wider than the heading on large screens for bigger cards */}
@@ -131,6 +129,7 @@ export default function Flavours() {
               </li>
             ))}
           </ul>
+          
         </div>
       </div>
     </section>

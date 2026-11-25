@@ -158,8 +158,7 @@ From Coffee</span>
           </h1>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg lg:mt-8">
-           One sachet. One glass of water. A single-serve performance drink mix for the 3 PM slump, the late-night study session and the long journey. No kettle, no queue, no can.
-
+Power Rush is a daily recharge stick for busy days. Mix one stick into a glass of water and get back to what you were doing. Each serving has 125 mg of caffeine, 3 g of creatine monohydrate and 500 mg of taurine, with no sugar.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
@@ -173,7 +172,7 @@ From Coffee</span>
               href="#rush-moments"
               className="rounded-full border-2 border-white/80 px-7 py-3 text-[15px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
             >
-              See how it works
+              See Rush Moments
 
             </Link>
           </div>
