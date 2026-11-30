@@ -33,6 +33,23 @@ export default function ProductHero({ flavour }: { flavour: Flavour }) {
           aria-hidden
           className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent"
         />
+        {/* left shade so the white text reads over the photo */}
+        <div
+          aria-hidden
+          className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-black/55 via-black/20 to-transparent sm:w-2/3"
+        />
+
+        {/* Flavour name + blurb over the left side of the photo */}
+        <div className="absolute inset-0 flex items-center px-5 sm:px-10 lg:px-20">
+          <div className="max-w-[16rem] text-white sm:max-w-md lg:max-w-3xl">
+            <p className="font-wide text-[clamp(1.5rem,5vw,4.5rem)] font-bold uppercase leading-[1.02] drop-shadow-md">
+              {flavour.name}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-white/90 drop-shadow sm:mt-5 sm:text-lg lg:text-xl">
+              {flavour.description}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

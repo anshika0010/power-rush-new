@@ -1,31 +1,39 @@
-import Image from "next/image";
-import pocketShot from "@/public/Images/image-1.webp";
-import booksShot from "@/public/Images/image-2.webp";
-
-const SHOTS = [
-  {
-    src: pocketShot,
-    alt: "A Power Rush sachet tucked into the front pocket of someone's jeans",
-  },
-  {
-    src: booksShot,
-    alt: "A Power Rush sachet resting on a stack of books on a wooden side table",
-  },
+/**
+ * Instagram posts shown on the flavour detail page.
+ * To change the gallery, edit the links below — paste any post or reel URL
+ * (tracking params like ?utm_source=... are stripped automatically).
+ */
+const INSTAGRAM_POSTS = [
+  "https://www.instagram.com/reel/DgNNiMNtaaj/",
+  "https://www.instagram.com/p/DgKlbBFvv4O/",
+  "https://www.instagram.com/reel/DgIGgrItqlY/",
 ];
 
-/** Two square lifestyle shots, edge to edge, on the flavour detail page. */
+/** Turns a post/reel link into its embeddable URL, e.g. /reel/ABC/ -> /reel/ABC/embed */
+function toEmbedUrl(link: string) {
+  const { pathname } = new URL(link);
+  const [type, code] = pathname.split("/").filter(Boolean);
+  return `https://www.instagram.com/${type}/${code}/embed`;
+}
+
 export default function ProductGallery() {
   return (
-    <section aria-label="Power Rush on the go" className="grid grid-cols-1 sm:grid-cols-2">
-      {SHOTS.map((shot) => (
-        <div key={shot.alt} className="relative aspect-square overflow-hidden">
-          <Image
-            src={shot.src}
-            alt={shot.alt}
-            fill
-            placeholder="blur"
-            sizes="(min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+    <section
+      aria-label="Power Rush on Instagram"
+      className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      {INSTAGRAM_POSTS.map((link, i) => (
+        <div
+          key={link}
+          className="overflow-hidden rounded-xl border border-black/10 bg-white"
+        >
+          <iframe
+            src={toEmbedUrl(link)}
+            title={`Power Rush Instagram post ${i + 1}`}
+            loading="lazy"
+            allowFullScreen
+            scrolling="no"
+            className="block h-[500px] w-full border-0"
           />
         </div>
       ))}
