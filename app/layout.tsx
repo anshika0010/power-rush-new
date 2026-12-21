@@ -3,6 +3,7 @@ import { Geist, Lexend } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { SITE_URL, pageMetadata } from "@/lib/seo";
+import ComingSoonPopup from "@/components/ComingSoonPopup";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-sans">
         {children}
+        <ComingSoonPopup />
 
         {/* Google Tag Manager */}
         <Script
